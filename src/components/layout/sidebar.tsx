@@ -29,7 +29,7 @@ import {
   Building2,
 } from "lucide-react";
 import type { AccountRole } from "@/lib/auth/roles";
-import { OwnerBadge } from "@/components/layout/owner-badge";
+import { CrmRoleBadge } from "@/components/layout/crm-role-badge";
 
 // Per-role chip metadata used in the sidebar's account strip + the
 // Members tab roster. Keeping this near both consumers in a single
@@ -127,7 +127,6 @@ export function Sidebar({ open = false, onClose }: SidebarProps) {
     profileLoading,
     account,
     accountRole,
-    isOwner,
     signOut,
     isPlatformAdmin,
   } = useAuth();
@@ -369,7 +368,10 @@ export function Sidebar({ open = false, onClose }: SidebarProps) {
                   <p className="min-w-0 flex-1 truncate text-sm font-medium text-foreground">
                     {profile?.full_name ?? t("defaultUser")}
                   </p>
-                  {isOwner ? <OwnerBadge label={t("roleOwner")} /> : null}
+                  <CrmRoleBadge
+                    ownerLabel={t("roleOwner")}
+                    userLabel={t("defaultUser")}
+                  />
                 </div>
                 <p className="truncate text-xs text-muted-foreground">
                   {profile?.email ?? ""}

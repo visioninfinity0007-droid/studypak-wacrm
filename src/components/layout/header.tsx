@@ -17,7 +17,7 @@ import {
   DropdownMenuTrigger,
 } from "@/components/ui/dropdown-menu";
 import { ModeToggle } from "@/components/layout/mode-toggle";
-import { OwnerBadge } from "@/components/layout/owner-badge";
+import { CrmRoleBadge } from "@/components/layout/crm-role-badge";
 
 const pageTitles: Record<string, string> = {
   "/dashboard": "dashboard",
@@ -49,7 +49,7 @@ import { useTranslations } from "next-intl";
 export function Header({ onOpenSidebar }: HeaderProps) {
   const t = useTranslations("Header");
   const pathname = usePathname();
-  const { profile, isOwner, signOut } = useAuth();
+  const { profile, signOut } = useAuth();
   const titleKey = getPageTitleKey(pathname);
 
   const initial =
@@ -107,7 +107,10 @@ export function Header({ onOpenSidebar }: HeaderProps) {
               <p className="min-w-0 flex-1 truncate text-sm font-medium text-foreground">
                 {profile?.full_name ?? t("defaultUser")}
               </p>
-              {isOwner ? <OwnerBadge label={t("roleOwner")} /> : null}
+              <CrmRoleBadge
+                ownerLabel={t("roleOwner")}
+                userLabel={t("defaultUser")}
+              />
             </div>
             <p className="truncate text-xs text-muted-foreground">
               {profile?.email ?? ""}
